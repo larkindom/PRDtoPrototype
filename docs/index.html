@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deal Intake Tracker — Prototype</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0;
+          background: #0f1115; color: #e8e8ea; }
+  header { padding: 1rem 1.5rem; border-bottom: 1px solid #2a2d34;
+            display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  nav button { background: none; border: 1px solid #444; color: #e8e8ea;
+                padding: .4rem .8rem; border-radius: 6px; cursor: pointer; margin-left: .5rem; }
+  nav button.active { background: #3b82f6; border-color: #3b82f6; }
+  main { padding: 2rem; }
+  .screen { justify-content: center; }
+  .screen-card { background: #1a1d24; border: 1px solid #2a2d34; border-radius: 12px;
+                  padding: 2rem; max-width: 640px; width: 100%; }
+  .screen-label { font-size: .7rem; letter-spacing: .1em; color: #7c8b9c; }
+  .desc { color: #b6bcc4; }
+  .elements { background: #11141a; border-radius: 8px; padding: 1rem 1rem 1rem 2rem; }
+  .elements li { margin: .3rem 0; }
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  button.action { background: #3b82f6; color: white; border: none; padding: .6rem 1.1rem;
+                   border-radius: 8px; cursor: pointer; font-size: .95rem; }
+  button.action:hover { background: #2563eb; }
+  #spec { display: none; max-width: 640px; }
+  #spec ul { padding-left: 1.5rem; }
+  footer { padding: 1rem 1.5rem; color: #7c8b9c; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Deal Intake Tracker</h1>
+  <nav>
+    <button id="spec-btn" onclick="showSpec()">Spec</button>
+    <button id="proto-btn" class="active" onclick="showProto()">Prototype</button>
+  </nav>
+</header>
+<main>
+  <div id="spec">
+      <h2>Problem</h2>
+      <p>Acquisitions analysts currently track incoming real estate deals across a
+scatter of email threads and spreadsheets. When a deal is passed on, the
+reasoning lives in someone&#x27;s inbox and is unsearchable six months later —
+so the team re-litigates the same underwriting questions on similar deals.</p>
+      <h2>Goals</h2>
+      <ul><li>Give every incoming deal a single record from first look to decision</li><li>Make the pass/pursue rationale searchable later, not buried in email</li><li>Cut the time to produce an IC-ready summary from hours to minutes</li></ul>
+      <h2>Personas</h2>
+      <ul><li><strong>Acquisitions Analyst</strong> — Log a new deal and its key terms in under 60 seconds</li><li><strong>Investment Committee Member</strong> — See a one-page underwriting summary before a meeting, with no digging</li></ul></div>
+  
+    <section class="screen" id="screen-deal_list" style="display:flex">
+      <div class="screen-card">
+        <div class="screen-label">SCREEN</div>
+        <h2>Deal List</h2>
+        <p class="desc">All deals in the pipeline, grouped by stage (New, Underwriting, IC Review, Closed, Passed). This is the team&#x27;s shared source of truth.
+</p>
+        <ul class="elements"><li>Table: address, stage, sponsor, ask price, days in stage</li><li>Filter by stage and by market</li><li>Search by address or sponsor name</li></ul>
+        <div class="actions"><button class="action" data-goto="add_deal">Add Deal</button><button class="action" data-goto="deal_detail">Open Deal</button></div>
+      </div>
+    </section>
+    <section class="screen" id="screen-add_deal" style="display:none">
+      <div class="screen-card">
+        <div class="screen-label">SCREEN</div>
+        <h2>Add Deal</h2>
+        <p class="desc">A short intake form. Deliberately minimal — anything not needed to get a deal into the pipeline waits until underwriting.
+</p>
+        <ul class="elements"><li>Address, market, asset type</li><li>Sponsor / broker contact</li><li>Ask price, deal source (broker, direct, off-market)</li></ul>
+        <div class="actions"><button class="action" data-goto="deal_detail">Save Deal</button><button class="action" data-goto="deal_list">Cancel</button></div>
+      </div>
+    </section>
+    <section class="screen" id="screen-deal_detail" style="display:none">
+      <div class="screen-card">
+        <div class="screen-label">SCREEN</div>
+        <h2>Deal Detail</h2>
+        <p class="desc">Everything known about one deal: terms, documents, and a running log of notes — including why a deal was ultimately passed on or pursued.
+</p>
+        <ul class="elements"><li>Deal terms and stage</li><li>Document checklist (OM, T-12, rent roll)</li><li>Notes log, newest first, each entry timestamped and attributed</li></ul>
+        <div class="actions"><button class="action" data-goto="underwriting_summary">View Underwriting Summary</button><button class="action" data-goto="deal_list">Back to List</button></div>
+      </div>
+    </section>
+    <section class="screen" id="screen-underwriting_summary" style="display:none">
+      <div class="screen-card">
+        <div class="screen-label">SCREEN</div>
+        <h2>Underwriting Summary</h2>
+        <p class="desc">A one-page, IC-ready snapshot generated from the deal&#x27;s terms — the artifact this whole tool exists to make painless to produce.
+</p>
+        <ul class="elements"><li>Cap rate, cash-on-cash, and IRR at current assumptions</li><li>Key risks called out explicitly, not buried in notes</li><li>Recommendation: pursue / pass, with the one-line reason</li></ul>
+        <div class="actions"><button class="action" data-goto="deal_detail">Back to Deal</button></div>
+      </div>
+    </section>
+</main>
+<footer>Generated from a PRD by <a href="https://github.com/larkindom/PRDtoPrototype" style="color:#7c8b9c">PRDtoPrototype</a> — no screen here was hand-drawn, all of it came from the PRD's screens/actions graph.</footer>
+<script>
+  function showSpec() {
+    document.getElementById('spec').style.display = 'block';
+    document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+    document.getElementById('spec-btn').classList.add('active');
+    document.getElementById('proto-btn').classList.remove('active');
+  }
+  function showProto() {
+    document.getElementById('spec').style.display = 'none';
+    document.getElementById('spec-btn').classList.remove('active');
+    document.getElementById('proto-btn').classList.add('active');
+    goTo('deal_list');
+  }
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+    document.getElementById('screen-' + id).style.display = 'flex';
+  }
+  document.querySelectorAll('button.action').forEach(btn => {
+    btn.addEventListener('click', () => goTo(btn.dataset.goto));
+  });
+</script>
+</body>
+</html>
