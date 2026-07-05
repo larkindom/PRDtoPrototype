@@ -3,6 +3,9 @@
 [![Tests](https://github.com/larkindom/PRDtoPrototype/actions/workflows/tests.yml/badge.svg)](https://github.com/larkindom/PRDtoPrototype/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/github/license/larkindom/PRDtoPrototype)](LICENSE)
 [![Dependencies: PyYAML only](https://img.shields.io/badge/dependencies-PyYAML%20only-blue)](requirements.txt)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://larkindom.github.io/PRDtoPrototype/)
+
+**[▶ Live demo](https://larkindom.github.io/PRDtoPrototype/)** — the example prototype below, hosted and clickable.
 
 Turns a structured PRD (YAML: problem, goals, personas, screens, and the
 actions connecting them) into a single, dependency-free, clickable HTML
@@ -25,9 +28,10 @@ open docs/index.html   # or: python -m http.server, then visit localhost
 Click through it — every button goes exactly where its PRD entry says it
 should, and the "Spec" tab shows the problem/goals/personas behind it.
 
-**To host it live:** enable **Settings → Pages → Deploy from a branch → main,
-`/docs`** on this repo once, and the demo lives at
-`https://larkindom.github.io/PRDtoPrototype/`.
+[<img src="previews/deal-intake-tracker.png" width="600" alt="Deal Intake Tracker prototype preview">](https://larkindom.github.io/PRDtoPrototype/)
+
+Regenerating `docs/index.html` (the command above) and pushing to `main` updates
+the live demo automatically — Pages is already configured to serve `/docs`.
 
 ## The PRD format
 ```yaml
